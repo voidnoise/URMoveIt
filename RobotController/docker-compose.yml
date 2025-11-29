@@ -1,0 +1,22 @@
+services:
+  ros_desktop:
+    image: ros2_humble_desktop
+    build:
+      context: .
+    container_name: ros_humble_container
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "2222:22"
+      - "5901:5901"
+      - "6901:6901"
+    volumes:
+      - "/home/ben/Documents/RobotPaintController/src:/home/headless/src"
+      - "/home/ben/Documents/RobotPaintController/humble_wd:/home/headless/ros_ws"
+    # The following two lines keep the container running interactively,
+    # similar to running a command in the foreground.
+    tty: true
+    stdin_open: true
